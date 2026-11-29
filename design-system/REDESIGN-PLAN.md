@@ -45,11 +45,11 @@
 - Toggles/inputs readable, 44px targets.
 
 ## Implementation Checklist
-- [ ] Update tokens/CSS/Tailwind for consistent compact system.
-- [ ] Refactor `TopBar` for compact shell and optional actions.
-- [ ] Refactor `SideMenu` as primary nav with all links.
-- [ ] Redesign `LandingPage` for grid-dominant layout.
-- [ ] Redesign all secondary pages to shared compact layout.
-- [ ] Ensure 320/768/1440 responsiveness.
-- [ ] Keep realistic sample data.
-- [ ] Run tests/screenshots and fix issues.
+- [x] Update tokens/CSS/Tailwind for consistent compact system.
+- [x] Refactor `TopBar` for compact shell and optional actions.
+- [x] Refactor `SideMenu` as primary nav with all links.
+- [x] Redesign `LandingPage` for grid-dominant layout.
+- [x] Redesign all secondary pages to shared compact layout.
+- [x] Ensure 320/768/1440 responsiveness.
+- [x] Keep realistic sample data.
+- [x] Run tests/screenshots and fix issues.

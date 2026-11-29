@@ -43,6 +43,7 @@ body {
 .bg-animated-subtle {
   background: linear-gradient(180deg, #0A0E17 0%, #0D1320 100%);
 }
+
 @keyframes floatUp {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }

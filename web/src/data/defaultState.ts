@@ -77,6 +77,6 @@ export const defaultState: AppState = {
     darkMode: true,
     bridgeEnabled: false,
     bridgeUrl: 'http://localhost:9998',
-    bridgeToken: 'e-me',
+    bridgeToken: 'change-me',
   },
 }

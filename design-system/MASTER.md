@@ -37,7 +37,7 @@
 | `--danger` | `#E53E3E` | Destructive |
 | `--border` | `#30363D` | Default border |
 | `--border-strong` | `#455064` | Hover/focus border |
-| `--ring` | `rgba(255,107,53,0.7)` | Focus ring |
+| `--ring` | `rgba(255,107,53,0.72)` | Focus ring |
 
 ### Light Theme
 | Token | Value | Use |
