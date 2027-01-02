@@ -8,6 +8,7 @@ Native macOS Swift HTTP bridge that lets the webapp launch macOS apps and Shortc
 
 ## API
 - `GET /health` - health check, no auth
+- `GET /ping` - auth required (`X-Token` or `Authorization: Bearer`), verifies token
 - `POST /launch` - auth required (`X-Token` or `Authorization: Bearer`), JSON `{ "type": "app"|"shortcut", "target": "..." }`
 - `app` runs `/usr/bin/open -a "<target>"`
 - `shortcut` runs `/usr/bin/shortcuts run "<target>"`
