@@ -29,6 +29,7 @@ final class HomeMadeDeckBridge {
     }
 
     func start() throws {
+        setbuf(stdout, nil)
         let params = NWParameters.tcp
         params.allowLocalEndpointReuse = true
         guard let port = NWEndpoint.Port(rawValue: config.port) else {
@@ -91,7 +92,10 @@ final class HomeMadeDeckBridge {
 
     private func route(request: HTTPRequest, connection: NWConnection) {
         let remote = remoteAddress(connection)
-        print("[\(Self.timestamp())] \(remote) \(request.method) \(request.path)")
+        let origin = request.header("origin") ?? "-"
+        let userAgent = request.header("user-agent") ?? "-"
+        let contentLength = request.header("content-length") ?? "0"
+        print("[\(Self.timestamp())] [DEBUG] Received API call: remote=\(remote) method=\(request.method) path=\(request.path) origin=\(origin) contentLength=\(contentLength) userAgent=\"\(userAgent)\"")
 
         if request.method == "OPTIONS" {
             send(connection: connection, status: 204, body: "")
@@ -101,6 +105,18 @@ final class HomeMadeDeckBridge {
         if request.method == "GET" && request.path == "/health" {
             let body = #"{"ok":true,"service":"HomeMadeDeckBridge"}"#
             send(connection: connection, status: 200, body: body, contentType: "application/json")
+            return
+        }
+
+        if request.method == "GET" && request.path == "/ping" {
+            let providedToken = request.header("x-token") ?? request.header("authorization")?.replacingOccurrences(of: "Bearer ", with: "")
+            guard providedToken == config.token else {
+                print("[\(Self.timestamp())] \(remote) unauthorized ping")
+                send(connection: connection, status: 401, body: #"{"ok":false,"message":"Unauthorized"}"#)
+                return
+            }
+            print("[\(Self.timestamp())] \(remote) ping authenticated")
+            send(connection: connection, status: 200, body: #"{"ok":true,"message":"Authenticated"}"#, contentType: "application/json")
             return
         }
 
